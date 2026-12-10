@@ -1,0 +1,328 @@
+<title>عجائب أم القرى لمن أراده من الورى</title>
+<meta name="claude:search" content="قارئ إلكتروني لنص عربي محقق من مخطوط: رسالة قصيرة في عجائب مكة كتبها حاج من غرب أفريقيا سنة 1322هـ. النص مقسّم إلى عجائب مرقمة مع هوامش نصية، وصورة صفحة المخطوط بجانبه تتبدل مع القراءة. فيه بحث وفهرس ومظهر ليلي.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.setAttribute('dir','rtl');document.documentElement.setAttribute('lang','ar');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: index rail · reading leaf · facing manuscript page — like a scholar's desk with the codex open beside the edition */
+:root{
+  --bg:#EDF2FB;--paper:#FFFFFF;--ink:#1B2333;--soft:#5A6680;--line:#C1D3FE;
+  --red:#a5302a;--gold:#2F4C99;--chip:#E2EAFC;--hl:#ABC4FF;--plate:#1B2333;
+  --tint3:#D7E3FC;--tint4:#CCDBFD;--tint6:#B6CCFE;
+  --shadow:0 1px 2px rgba(47,76,153,.06),0 10px 26px rgba(47,76,153,.08);
+  --fs:20px;--font:Tajawal,"Segoe UI",Tahoma,sans-serif;
+  --display:"Aref Ruqaa",Amiri,"Traditional Arabic",serif;
+  --ui:Tajawal,"Segoe UI",Tahoma,sans-serif;
+  --quran:Amiri,"Traditional Arabic",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1420;--paper:#171E2E;--ink:#E6ECFA;--soft:#9AA8C6;--line:#2A3754;--red:#e3775f;--gold:#ABC4FF;--chip:#22304D;--hl:#3B5AA8;--plate:#0A0E17;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1420;--paper:#171E2E;--ink:#E6ECFA;--soft:#9AA8C6;--line:#2A3754;--red:#e3775f;--gold:#ABC4FF;--chip:#22304D;--hl:#3B5AA8;--plate:#0A0E17;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{direction:rtl}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--bg)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;gap:10px;padding-block:10px;max-width:1440px;margin:0 auto}
+.brand{display:flex;flex-direction:column;line-height:1.35;min-width:0;flex:1}
+.brand b{font-family:var(--display);font-weight:700;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--soft);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where{font-size:13px;color:var(--soft);background:var(--chip);border-radius:20px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.where b{color:var(--gold)}
+.ib{border:1px solid var(--line);background:var(--paper);border-radius:10px;height:36px;min-width:36px;padding:0 10px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none}
+.ib:hover{border-color:var(--gold)}
+.ib svg{width:18px;height:18px}
+.prog{height:3px}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+/* layout */
+.wrap{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr) 400px;gap:24px;padding-block:20px 80px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:14.5px;padding-inline-end:4px}
+.toc h4{margin:4px 0 6px;font-size:12px;color:var(--soft);font-weight:500;letter-spacing:.3px}
+.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--ink);text-decoration:none;border-inline-start:2px solid transparent;line-height:1.6}
+.toc a:hover{background:var(--chip)}
+.toc a.on{background:var(--chip);border-inline-start-color:var(--gold);font-weight:700}
+.toc a.off{color:var(--soft);opacity:.55;pointer-events:none}
+.toc a.bab{font-family:var(--display);color:var(--red);font-size:19px;margin:12px 0 0;padding-block:2px}
+.toc .babsub{font-size:12px;color:var(--soft);padding:0 0 8px}
+.toc .lock{font-size:11.5px;color:var(--soft);padding:10px 10px 4px}
+.read{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:34px clamp(18px,4vw,52px) 50px}
+.read p{font-family:var(--font);font-size:var(--fs);line-height:2.15;margin:0 0 1em;text-align:justify}
+.read .basmala{text-align:center;font-weight:700}
+.read h2{scroll-margin-top:90px;font-family:var(--display);color:var(--red);text-align:center;font-size:34px;line-height:1.6;margin:1.1em 0 .4em;text-wrap:balance}
+.read h2 span{font-size:22px!important}
+.sec{display:flex;align-items:center;gap:10px;margin:1.7em 0 .6em;font-size:17px;color:var(--gold);font-weight:700;scroll-margin-top:100px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line);order:1}
+.sec em{font-style:normal;font-size:11px;font-weight:500;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;order:2}
+.r{color:var(--red);font-weight:700}
+.hide-red .r{color:inherit;font-weight:inherit}
+.q{font-family:var(--quran);font-size:1.08em}
+.read p.poem{font-family:var(--quran);text-align:center;font-size:calc(var(--fs) + 1px);line-height:2.1;color:var(--ink);margin:.4em auto 1.1em;max-width:34em;text-wrap:balance}
+.n{color:var(--red);font-weight:700;font-size:.8em;padding-inline-end:4px}
+.f{font:700 12.5px var(--ui);color:var(--gold);background:var(--chip);border:1px solid transparent;border-radius:6px;padding:1px 7px;margin:0 3px;cursor:pointer;vertical-align:2px;scroll-margin-top:110px}
+.f.cur,.f:hover{border-color:var(--gold)}
+.fn{font:700 11px var(--ui);color:var(--paper);background:var(--gold);border:0;border-radius:50%;width:20px;height:20px;padding:0;margin:0 2px;cursor:pointer;vertical-align:6px}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+mark.now{outline:2px solid var(--gold)}
+.endnote{margin-top:30px;text-align:center;color:var(--soft);font-size:15px;border-top:1px dashed var(--line);padding-top:16px;line-height:2}
+/* waqf + about */
+.waqf{text-align:center;border:1px solid var(--gold);border-radius:12px;padding:16px 14px 14px;margin:0 auto 22px;max-width:520px;position:relative}
+.waqf::before,.waqf::after{content:"❖";position:absolute;top:-11px;background:var(--paper);color:var(--gold);padding:0 8px;font-size:14px}
+.waqf::before{right:24px}.waqf::after{left:24px}
+.waqf .wt{font-family:var(--display);font-size:26px;color:var(--gold);line-height:1.5}
+.waqf .wd{font-size:15px;line-height:1.9;color:var(--soft);margin-top:4px}
+.waqf .wd b{color:var(--ink)}
+.waqf .wh{font-size:14px;color:var(--gold);font-weight:700;margin-top:4px;letter-spacing:.3px}
+details.about{border:1px solid var(--line);border-radius:10px;margin:0 0 26px;font-size:15px;line-height:1.95}
+details.about summary{cursor:pointer;padding:10px 14px;color:var(--gold);font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.about summary::before{content:"＋";font-weight:400}
+details.about[open] summary::before{content:"－"}
+details.about .in{padding:0 18px 12px}
+details.about ul{margin:4px 0;padding-inline-start:20px}
+.notes{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;line-height:1.95;color:var(--soft)}
+.notes h3{font-size:16px;color:var(--ink);margin:0 0 6px}
+.notes ol{padding-inline-start:24px;margin:0}
+.notes li:target{background:var(--chip);border-radius:6px}
+/* manuscript panel */
+.ms{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);align-self:start;min-width:0}
+.ms .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.ms .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.ms .bar .t{flex:1}
+.ms .bar b{color:var(--gold);font-variant-numeric:tabular-nums}
+.ms .img{background:var(--plate);display:flex;justify-content:center;cursor:zoom-in;height:calc(100vh - 210px);min-height:320px}
+.ms img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.ms .cap{font-size:12px;color:var(--soft);padding:8px 12px;line-height:1.7}
+.pop{position:fixed;z-index:40;max-width:320px;background:var(--paper);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.9;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.panel{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 64px);left:max(16px,env(safe-area-inset-left,0px));width:min(310px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);padding:14px}
+.panel .lab{display:block;font-size:13px;color:var(--soft);margin:8px 0 6px}
+.seg{display:flex;gap:6px}.seg button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 4px;cursor:pointer;font-size:14px}
+.seg button.on{border-color:var(--gold);background:var(--chip);font-weight:700}
+.panel input[type=range]{width:100%;accent-color:var(--gold)}
+.panel input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px var(--ui)}
+.srow{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--soft)}
+.srow span:first-child{flex:1}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
+.chk input{accent-color:var(--gold)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.93);overflow:auto;cursor:zoom-out;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.lb img{display:block;margin:0 auto;width:min(1100px,170%);max-width:none}
+.mbtn{display:none}
+.scrim{position:fixed;inset:0;z-index:34;background:rgba(0,0,0,.35)}
+@media (max-width:1100px){
+ .wrap{grid-template-columns:220px minmax(0,1fr)}
+ .ms{display:none}.mbtn{display:inline-flex}
+ .ms.sheet{display:block;position:fixed;inset:auto 0 0 0;top:auto;z-index:35;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+ .ms.sheet .img{height:62vh;min-height:0}
+}
+@media (max-width:760px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding-block:12px 80px}
+ .toc{display:none}
+ .toc.drawer{display:block;position:fixed;top:0;bottom:0;right:0;width:min(82vw,320px);max-height:none;z-index:36;background:var(--paper);padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 18px 16px;box-shadow:0 0 40px rgba(0,0,0,.3)}
+ .brand small,.where .tot{display:none}
+ .brand b{font-size:19px}
+ .read{padding:24px 16px 40px}.read h2{font-size:28px}.ib .lbl{display:none}
+ .read p{line-height:2.05}
+}
+.unc{border-bottom:2px dotted var(--gold)}
+.add{color:var(--gold)}
+.lac{color:var(--soft)}
+.read p.w{position:relative;padding-inline-start:40px}
+.wn{position:absolute;inset-inline-start:0;top:.55em;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--gold);font:700 13px var(--ui);display:flex;align-items:center;justify-content:center;text-decoration:none;scroll-margin-top:110px}
+</style>
+
+<header class="top">
+ <div class="row gut">
+  <button class="ib mbtn" id="tocBtn" aria-label="الفهرس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <div class="brand"><b>عجائب أم القرى لمن أراده من الورى</b><small>الحاج محمد بن فودي صنب السوداني · مكتبة ماما حيدرة بتنبكت، 4478</small></div>
+  <span class="where">الورقة <b id="curF">1أ</b><span class="tot"> من 4</span></span>
+  <button class="ib" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="lbl">بحث</span></button>
+  <button class="ib" id="setBtn" aria-label="إعدادات القراءة"><b style="font-size:15px">Aa</b></button>
+  <button class="ib mbtn" id="msBtn" aria-label="عرض الأصل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="lbl">الأصل</span></button>
+ </div>
+ <div class="prog"><i id="prog"></i></div>
+</header>
+
+<div class="panel" id="searchP" hidden>
+ <input type="search" id="q" placeholder="ابحث في النص… مثال: زمزم">
+ <div class="srow"><span id="qc">اكتب كلمتين أو أكثر من الحروف</span><button class="ib" id="qp">السابق</button><button class="ib" id="qn">التالي</button></div>
+</div>
+<div class="panel" id="setP" hidden>
+ <span class="lab">حجم الخط</span><input type="range" id="fs" min="16" max="28" value="20" aria-label="حجم الخط">
+ <span class="lab">خط النص</span><div class="seg" id="fontSeg"><button data-v="Tajawal,sans-serif" class="on">تجوّل</button><button data-v="Cairo,Tajawal,sans-serif" style="font-family:Cairo,Tajawal,sans-serif">القاهرة</button><button data-v="Amiri,serif" style="font-family:Amiri,serif">أميري</button></div>
+ <span class="lab">المظهر</span><div class="seg" id="thSeg"><button data-v="light">ورقي</button><button data-v="dark">ليلي</button></div>
+  <div class="chk"><input type="checkbox" id="secT" checked><label for="secT">إظهار عناوين المحقق</label></div>
+</div>
+
+<div class="wrap gut">
+ <nav class="toc" id="toc" aria-label="الفهرس"></nav>
+ <main class="read" id="read">
+  <div class="waqf"><div class="wt">هذا التحقيق وقفٌ لله تعالى</div><div class="wd">تمّ إنجازه عبر استخدام أدوات الذكاء الاصطناعي<br>أحد مشاريع <b>سامح شاكر عبد العزيز</b> الخيرية</div><div class="wh" dir="ltr">@samehshakeraly</div></div>
+  <details class="about"><summary>عن المخطوطة وطريقة التحقيق</summary><div class="in">
+   <p style="font-size:15px;line-height:1.95;margin:0 0 .6em">رسالة قصيرة كتبها <b>الحاج محمد بن فودي صنب السوداني</b>، حاجّ من بلاد التكرور (غرب أفريقيا)، بعد رجوعه من الحج، عدّ فيها ما رآه أو سمعه من عجائب مكة والحرم والمشاعر، يبدأ كل واحدة منها بقوله «ومنها أن…». وفرغ منها في السادس من ربيع الآخر سنة 1322هـ (1904م). النسخة في مكتبة ماما حيدرة بتنبكت (مالي)، رقم 4478 (SAV BMH 04478)، في 4 أوراق، والنص في 1أ–4أ. ولم نقف على طبعة سابقة لها.</p>
+   <ul>
+    <li>الإملاء حديث، وعلامات الترقيم وتقسيم الفقرات وترقيم العجائب (48) من وضع المحقق.</li>
+    <li>رقم الورقة في النص مثل <span class="f" style="cursor:default">2أ</span> يدل على بداية الورقة في الأصل، والضغط عليه يعرض صورتها.</li>
+    <li>ما بين [ ] زيادة يقتضيها السياق، وما تحته نقط زرقاء قراءة غير مستوثقة، و«…» موضع مطموس لم يُقرأ. والهوامش (26) نصية فقط.</li>
+    <li>العناوين الزرقاء الصغيرة مضافة من المحقق، وليست في الأصل.</li>
+    <li>صور الصفحات من نسخة <a href="https://www.vhmml.org/readingRoom/view/696415">vHMML</a>، وحقوقها لـ HMML ومكتبة ماما حيدرة.</li>
+   </ul></div></details>
+<div class="sec" id="s1"><span>مقدمة المؤلف</span><em>من المحقق</em></div>
+<p class="basmala"><span class="f" data-f="1أ">1أ</span> بسم الله الرحمن الرحيم، صلى الله على سيدنا محمد وسلم.</p>
+<p>قال الحاج محمد بن فودي صنب السوداني، بلّغه الله أقصى الأماني: فهذا كتاب نفيس صنفته في عجائب مكة المكرمة والبيت المشرفة، وسميته «عجائب أم القرى لمن أراده من الورى»، <span class="unc">بالقبول</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 1">1</button>، وعلى الله اعتمادي <button class="fn" data-note="«فيها» مكتوبة في الأصل فوق السطر." aria-label="هامش 2">2</button>.</p>
+<div class="sec" id="s2"><span>العجائب</span><em>من المحقق</em></div>
+<p class="w" id="w1"><a class="wn" href="#w1">1</a>ومنها أن البيت لا يخلو من طائف أبدًا من لدن آدم إلى النفخ في الصور، ليلًا كان أو نهارًا، شتاءً أو صيفًا، قريبًا أو بعيدًا.</p>
+<p class="w" id="w2"><a class="wn" href="#w2">2</a>ومنها أن المسجد الحرام لو دخل فيه جميع الأمم لوسعهم، لأنا نشهد خمسمائة ألف صلوا فيه ووسعهم، ومساحة المسجد ضايقة عن ذلك كما شاهدناه.</p>
+<p class="w" id="w3"><a class="wn" href="#w3">3</a>ومنها أن في المسجد طيور اليمام، وما بقايا الطيور أبابيل، لا يحصى <button class="fn" data-note="«قدرهم» مكتوبة في الأصل في الحاشية." aria-label="هامش 3">3</button> إلا من خلقهم، ومن ذبح واحدًا منهم وأراد طبخه لا يطيب في النار أبدًا ولو وقدت تحته أشجار الدنيا كلها.</p>
+<p class="w" id="w4"><a class="wn" href="#w4">4</a>ومنها بلغنا أن واحدًا من الحجاج سرق من الطيور المذكور اثنين ليتبرك بهما، فجعلهما في قفص وجاوز بهما إلى أهل بلده <span class="unc">وقطره</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 4">4</button> <button class="fn" data-note="«كانا» مكتوبة في الأصل فوق السطر." aria-label="هامش 5">5</button>، ومن هناك هربا منه <span class="unc">ورجعا</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 6">6</button>.</p>
+<p class="w" id="w5"><a class="wn" href="#w5">5</a><span class="add">[ومنها أن بين]</span> البحر المالح إلى بلدة السويس أربعة أو أكثر في الوابور، وبين جدة والسويس <span class="lac">…</span><button class="fn" data-note="موضع مطموس الحبر لم يُقرأ." aria-label="هامش 7">7</button>، وبين جدة ومكة يومين.</p>
+<p class="w" id="w6"><a class="wn" href="#w6">6</a>ومنها أن بئر زمزم لا ينزح ولا ينقص ماؤه ولو <span class="lac">…</span><button class="fn" data-note="موضع مطموس الحبر لم يُقرأ." aria-label="هامش 8">8</button> كما شاهدناه.</p>
+<p class="w" id="w7"><a class="wn" href="#w7">7</a>ومنها أن ماء آبار مكة كلهم <span class="lac">…</span><button class="fn" data-note="موضع مطموس الحبر لم يُقرأ." aria-label="هامش 9">9</button></p>
+<p class="w" id="w8"><a class="wn" href="#w8">8</a>ومنها أن ماء بئر زمزم تشرب منه جميع الأمم كما شاهدناه.</p>
+<p class="w" id="w9"><a class="wn" href="#w9">9</a>ومنها أن ماء بئر زمزم مالح كما رأيناه، و<span class="add">[هو]</span> عذب وحلو، وماء زمزم لما شرب له: من شربه للجوع أشبعه الله، وللعطش رواه الله، وللمرض شفاه الله.</p>
+<p class="w" id="w10"><a class="wn" href="#w10">10</a>ومنها أن مكة ليس فيها نخل ولا حرث ولا غرس، وماؤها العذب <span class="unc">بالجلبة</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 10">10</button> <span class="f" data-f="1ب">1ب</span> أرخص منها سعرًا، وأكثر منها طعامًا أيَّ نوعٍ كان.</p>
+<p class="w" id="w11"><a class="wn" href="#w11">11</a>ومنها أن في كل عام يقف في عرفة ستمائة ألف إنسان، ولا يمنع ذلك مانع، ولا يعوق ذلك عائق من جيش أو فتنة أو جوع أو عطش، في حكم الله العلي الكبير.</p>
+<p class="w" id="w12"><a class="wn" href="#w12">12</a>ومنها أن أرض منى تتسع الحجاج بوسعهم ولو بلغوا النهاية في الكثرة.</p>
+<p class="w" id="w13"><a class="wn" href="#w13">13</a>ومنها أن في أيام النحر الثلاثة لا يُرى في منى ذباب أبدًا ولو واحدًا، وبعد تمام الأيام يُرى ذباب فيه في أكثرها يكون.</p>
+<p class="w" id="w14"><a class="wn" href="#w14">14</a>ومنها أن الهدايا لا يحصر عددهم إلا الله، وإذا أخذ منهم مساكين ما يكفيهم والباقي في حفرة كبيرة ويطرحهم فيها، وإلى عام القابل لا يُرى لهم عظام ولا شيء من شعورهم.</p>
+<p class="w" id="w15"><a class="wn" href="#w15">15</a>ومنها أن الحصيات التي يرميها الحجاج في الجمرات الثلاثة لا يوجد في القابل إلا قليلًا عند الجمرات.</p>
+<p class="w" id="w16"><a class="wn" href="#w16">16</a>ومنها أن أهل مكة يرسلون الماء من مكة تحت الأرض إلى عرفة ومزدلفة ومنى في أيام الموسم، وبعد ذلك لا ترى هناك ماء ولو قطرة.</p>
+<p class="w" id="w17"><a class="wn" href="#w17">17</a>ومنها أن الكعبة لا يعلوها الطير أبدًا كما شاهدناه.</p>
+<p class="w" id="w18"><a class="wn" href="#w18">18</a>ومنها أن مكة وسط أرض الدنيا تجده يتحرك دائمًا.</p>
+<p class="w" id="w19"><a class="wn" href="#w19">19</a>ومنها أن غار جبل نور يقال: لا يقدر على دخوله ولد الزنا أبدًا، وإذا أراد دخوله يضيق عليه الغار، وولد الحلال بالعكس.</p>
+<p class="w" id="w20"><a class="wn" href="#w20">20</a>ومنها أن أهل مكة يركبون على <span class="unc">الأقبال</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 11">11</button> كالثيران.</p>
+<p class="w" id="w21"><a class="wn" href="#w21">21</a>ومنها أن الثيران والجمال يحرثون لهم ويطحنون لهم، وكذلك الحمار.</p>
+<p class="w" id="w22"><a class="wn" href="#w22">22</a>ومنها أن الصلاة في البيت لأي جهة شئت: شرقًا أو غربًا، يمينًا أو شمالًا، أي <span class="unc">كيفية</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 12">12</button> شئت.</p>
+<p class="w" id="w23"><a class="wn" href="#w23">23</a>ومنها أن الداخل في مكة يجد فيها <span class="unc">العافية</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 13">13</button> مثله في أي شيء كان <span class="lac">…</span><button class="fn" data-note="موضع مطموس الحبر لم يُقرأ." aria-label="هامش 14">14</button> <span class="f" data-f="2أ">2أ</span> كان، سواء في العلم أو المال أو العز أو الخير إلا <span class="unc">الحج</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 15">15</button>.</p>
+<p class="w" id="w24"><a class="wn" href="#w24">24</a>ومنها أن الصلاة فيها بمائة ألف صلاة في غيرها، وصدقة درهم فيها بمائة ألف درهم في غيرها، ومعصية فيها بمائة ألف معصية في غيرها.</p>
+<p class="w" id="w25"><a class="wn" href="#w25">25</a>ومنها أن في البيت حجر الأسود الذي من استلمه خرج من ذنوبه كيوم ولدته أمه.</p>
+<p class="w" id="w26"><a class="wn" href="#w26">26</a>ومنها أن في كل ليلة يوقد في المسجد الحرام ألف وثمان مائة من الفانوس من الأصيل إلى الشروق، وفي المسجد ألف وأربع مائة أسطوانة.</p>
+<p class="w" id="w27"><a class="wn" href="#w27">27</a>ومنها أنه لا يقدر أحد على فتح باب البيت إلا السدنة؛ بلغنا أن سلطانًا من سلاطين المسلمين أخذ المفاتيح من السدنة فعجز عن فتح البيت <button class="fn" data-note="في الأصل: «أو عجزه»، والمثبت يقتضيه السياق." aria-label="هامش 16">16</button>، فردّ المفاتيح إلى السدنة فيسر عليه.</p>
+<p class="w" id="w28"><a class="wn" href="#w28">28</a>ومنها أن الله يأمر الملائكة بأن يكتبوا أسامي جميع من يحج في العام، ومن لم يكتب اسمه في ديوان الأسماء لا يحج البيت ولو وصل مكة ودخلها. <span class="f" data-f="2ب">2ب</span> أبدًا، يمنعه مانع من مرض. ومن كان اسمه في ديوان الأسماء يحج البيت في ذلك العام ولو كان وراء العمران.</p>
+<p class="w" id="w29"><a class="wn" href="#w29">29</a>ومنها أن المحبة والمودة الكائنتان بين الحجاج أشد من المودة بين الأشقاء والأحباب.</p>
+<p class="w" id="w30"><a class="wn" href="#w30">30</a>ومنها أن الحرم الشريف لا يقدر مخلوق على مضرة مخلوق فيه أبدًا، حتى إن الذباب والأسود والضباع وغيرهم لا يقدرون على التعدي فيه أبدًا.</p>
+<p class="w" id="w31"><a class="wn" href="#w31">31</a>ومنها أن من حج البيت بنية خالصة لا يفتقر أبدًا ولا يدخل النار أبدًا، ويكون عتيقًا من الكبر والفقر والنار.</p>
+<p class="w" id="w32"><a class="wn" href="#w32">32</a>ومنها أن في يوم عرفة والرجوع إلى مزدلفة يجتمع في الطرق من الرجال والنساء والعيال والخيل والإبل والحمار والبغل والثور والأصحاء والمرضى، ومع ذلك لا يطأ أحد على أحد لشدة اعتناء الله تعالى بهم بالعزة لله وحده.</p>
+<p class="w" id="w33"><a class="wn" href="#w33">33</a>ومنها أن الناس كلهم في مكة سواء: الملوك والرعية والأغنياء والفقراء فيها سواء، ولا يتكبر أحد على أحد.</p>
+<p class="w" id="w34"><a class="wn" href="#w34">34</a>ومنها أن من دخلها بنية الحج لا بد أن يقتدي بأطفال مكة ويقدمونه ويعلمونه كيفية الطواف والسعي، ومن أبى من ذلك فلا بد من أن يجد شيئًا من أعمال الحج ولو بلغ النهاية في العلم والإتقان في علم المناسك، وذلك من حكمة الحكيم وقدرة العزيز العليم.</p>
+<p class="w" id="w35"><a class="wn" href="#w35">35</a>ومنها أن المطر إذا كثر في أي ناحية من نواحي البيت الأربعة يكثر الأمطار تلك الجهة. <button class="fn" data-note="في آخر الصفحة تعقيبة: «الجهة»." aria-label="هامش 17">17</button> <span class="f" data-f="3أ">3أ</span> الجهة المطر ولا يصيبهم جدب، وأي ناحية قلّ مطرها يكون أهاليها القحط والجدب والغلاء.</p>
+<p class="w" id="w36"><a class="wn" href="#w36">36</a>ومنها أن الغلاء في مكة لا يزيد على ثلاثة أيام، وفي الرابع يأتي الله بالرخص بأي حال شاء ومن أي جهة أراد.</p>
+<p class="w" id="w37"><a class="wn" href="#w37">37</a>ومنها أن الغريب إذا جاع فيها ودخل المسجد وتوجه البيت وقال: يا رب إني ضيفك، فإن الله يطعمه حسيًّا أو معنويًّا.</p>
+<p class="w" id="w38"><a class="wn" href="#w38">38</a>ومنها أن من دخلها بنية الحج ومعه مال أو فخر <button class="fn" data-note="في الأصل فوق السطر أو في الحاشية: «بخيل»." aria-label="هامش 18">18</button> وبخل على نفسه ولم ينفع به أحد بخلًا وشحًّا فإن ماله لا ينفعه بعد ذلك أبدًا كما شاهدناه.</p>
+<p class="w" id="w39"><a class="wn" href="#w39">39</a>ومنها بلغنا أن واحدًا من المغاربة رفع حصيات من حصيات المسجد الحرام ليوصلهن إلى أرضهم للتبرك، فلما دخل بهن في الوابور ودخل البحر المالح رُئي في المنام قائلًا قال له: يا عدو الله، لِمَ لم ترجع بهن إلى موضعهن؟ ترى عجبًا في دينك ودنياك. وانتبه مرعوبًا خائفًا، وسعى إلى الرجوع إلى مكة بالحصيات فرجع ووردهن إلى موضعهن.</p>
+<p class="w" id="w40"><a class="wn" href="#w40">40</a>ومنها أن كلاب مكة لا ينبحون على أحد، ويرصدون أبواب أسيادهم حتى لا يدخل في الدار الداخل ولا يخرج منه الخارج إلا بإذن الأسياد، كما بلغنا.</p>
+<p class="w" id="w41"><a class="wn" href="#w41">41</a>ومنها أن أهلها لا يأكلون الطعام البايت ولو لحمًا، وإنما هم إذا أكلوا طعامًا أو لحمًا يتصدقون بالباقي لله ولرسوله.</p>
+<p class="w" id="w42"><a class="wn" href="#w42">42</a>ومنها أن في مكة خمسة عشر موضعًا من دعا في كل موضع يُستجاب له قطعًا بأي حاجة كانت.</p>
+<p class="w" id="w43"><a class="wn" href="#w43">43</a>ومنها أنه بلغنا أن واحدًا <span class="f" data-f="3ب">3ب</span> من الحجاج من أهالي التكرور <button class="fn" data-note="في الأصل فوق السطر أو في الحاشية: «بلده»." aria-label="هامش 19">19</button> رفع ترابًا من المسجد الحرام ودخل في الوابور والتراب معه، فلما اطمأن الناس في الوابور وسافر بهم في البحر، فلما وصلوا وسط البحر وقف الوابور، وجعل الناس يتضرعون إلى الله بالدعاء ويتوسلون بالأنبياء والأولياء، فلما اشتد بهم الحال تفكر ذلك الحاج بما معه من التراب، وخبّر الناس بذلك، وقالوا: إن ردّ الوابور إلى المرسى. وعزموا على ذلك، وسافر الوابور إلى المرسى، وطلع هو من الوابور والتراب معه حتى رجع إلى مكة وردّ التراب إلى المسجد، ثم سافر إلى بلاد التكرور.</p>
+<p class="w" id="w44"><a class="wn" href="#w44">44</a>ومنها أن بين مكة والمدينة اثنا عشر يومًا، سمعنا كذلك.</p>
+<p class="w" id="w45"><a class="wn" href="#w45">45</a>ومنها أن <span class="add">[طريق ما]</span> بين مكة والمدينة أشد <span class="lac">…</span><button class="fn" data-note="موضع مطموس الحبر لم يُقرأ." aria-label="هامش 20">20</button> على النفوس وأصعبه، وكل من سلك طريق <span class="unc">الشرف</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 21">21</button> من مكة إلى المدينة فلا بد أن يجد عليه من التعب والعناء ما لا مزيد عليه، وما لم يقصد عليه من النصب ولو راكبًا، فالراجل <button class="fn" data-note="في الأصل فوق السطر أو في الحاشية: «زايد»." aria-label="هامش 22">22</button> من باب أحرى. وسألنا الناس عن سبب ذلك فقالوا: لأن الرسول عليه الصلاة والسلام <span class="add">[خرج من]</span> مكة هو <span class="unc">وولده</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 23">23</button> وهو محزون مغموم القلب لخروجه من مكة <span class="add">[وفراقه]</span> زوجته وأولاده، ولذلك كل من سلكه يلقى الشدة إلى يوم القيامة. هكذا، بلا شك ولا ريب، كما شاهدناه.</p>
+<p class="w" id="w46"><a class="wn" href="#w46">46</a>ومنها أن مكة محروسة من شدة البرد كما رأيناه،</p>
+<p class="w" id="w47"><a class="wn" href="#w47">47</a>ومنها أن نساء مكة ممنوعة من شدة الحر كما رأيناه. <button class="fn" data-note="في آخر الصفحة تعقيبة: «مكة»." aria-label="هامش 24">24</button> <span class="f" data-f="4أ">4أ</span> مكة محجوبات عن الرجال، لا يخرجن أبدًا، ولو خرجن في بعض حوائجهن لا يُرى لهن شيء من أجسادهن غير حدقتهن فقط، شاهدناهن مرارًا كذلك.</p>
+<p class="w" id="w48"><a class="wn" href="#w48">48</a>ومنها أن في ذلك بيتًا يطبخون فيه لحمًا وأرزًا في كل صباح للمساكين من أهاليها ومن الحجاج، ويقال: إن ذلك البيت بيت والدة رسول الله صلى الله عليه وسلم، والله أعلم بالصواب.</p>
+<div class="sec" id="s3"><span>خاتمة المؤلف</span><em>من المحقق</em></div>
+<p>قال المؤلف الحاج محمد ابن فودي صنب، غفر الله لهما الذنب وستر لهما العيب: فهذا ما انتهى إليه فهمي وبلغ إليه علمي، من هذا <span class="unc">الوجه</span><button class="fn" data-note="قراءة غير مستوثقة؛ الرسم في الأصل غير واضح." aria-label="هامش 25">25</button> في هذا الكتاب النفيس، وأسأل الله الكريم أن يغفر لي ذنوبي ويستر عيوبي ويبلغ مقصودي ويعصمني من شر نفسي وشر غيري بجاه مكة وأهلها وجميع من حجها وبجاه محمد صلى الله عليه وسلم. وقد وافق تمامه واتفق ختامه في سادس ربيع الآخر في سنة ثلاث مائة واثنان وعشرون <button class="fn" data-note="كذا في الأصل، والمراد سنة 1322هـ (1904م)." aria-label="هامش 26">26</button> من هجرة النبي الأكرم، انتهى.</p>
+  <div class="endnote">تمّت الرسالة بحمد الله. وفي الورقة 4ب أسطر قصيرة بخط آخر ليست من الرسالة.</div>
+  <div class="notes"><h3>الهوامش</h3><ol><li id="n1">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n2">«فيها» مكتوبة في الأصل فوق السطر.</li><li id="n3">«قدرهم» مكتوبة في الأصل في الحاشية.</li><li id="n4">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n5">«كانا» مكتوبة في الأصل فوق السطر.</li><li id="n6">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n7">موضع مطموس الحبر لم يُقرأ.</li><li id="n8">موضع مطموس الحبر لم يُقرأ.</li><li id="n9">موضع مطموس الحبر لم يُقرأ.</li><li id="n10">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n11">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n12">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n13">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n14">موضع مطموس الحبر لم يُقرأ.</li><li id="n15">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n16">في الأصل: «أو عجزه»، والمثبت يقتضيه السياق.</li><li id="n17">في آخر الصفحة تعقيبة: «الجهة».</li><li id="n18">في الأصل فوق السطر أو في الحاشية: «بخيل».</li><li id="n19">في الأصل فوق السطر أو في الحاشية: «بلده».</li><li id="n20">موضع مطموس الحبر لم يُقرأ.</li><li id="n21">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n22">في الأصل فوق السطر أو في الحاشية: «زايد».</li><li id="n23">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n24">في آخر الصفحة تعقيبة: «مكة».</li><li id="n25">قراءة غير مستوثقة؛ الرسم في الأصل غير واضح.</li><li id="n26">كذا في الأصل، والمراد سنة 1322هـ (1904م).</li></ol></div>
+ </main>
+ <aside class="ms" id="ms" aria-label="صورة المخطوطة">
+  <div class="card">
+   <div class="bar"><span class="t">الأصل المخطوط · الورقة <b id="msF">1أ</b></span>
+    <button class="ib" id="prevF" aria-label="الورقة السابقة">›</button><button class="ib" id="nextF" aria-label="الورقة التالية">‹</button>
+    <button class="ib mbtn" id="msClose" aria-label="إغلاق">✕</button></div>
+   <div class="img" id="msImg" role="button" tabindex="0" aria-label="تكبير الصورة"><img id="msPic" alt="صفحة من المخطوطة"></div>
+   <div class="cap">تتبدّل الصورة مع القراءة. اضغط رقم أي ورقة في النص لعرضها، واضغط الصورة لتكبيرها.</div>
+  </div>
+ </aside>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="pop" id="pop" hidden></div>
+<div class="lb" id="lb" hidden><img id="lbPic" alt="صفحة المخطوطة مكبّرة"></div>
+
+<script>
+const FOLIOS={"1أ": "f01a", "1ب": "f01b", "2أ": "f02a", "2ب": "f02b", "3أ": "f03a", "3ب": "f03b", "4أ": "f04a"};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const src=f=>'pages/'+FOLIOS[f]+'.jpg';
+const order=Object.keys(FOLIOS);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// TOC
+const secs=$$('.sec');
+let h='<h4>الفهرس</h4>';
+$$('#read h2, #read .sec').forEach(el=>{
+ if(el.tagName==='H2'){const sub=el.querySelector('span');const cl=el.cloneNode(true);cl.querySelectorAll('span,button,br').forEach(x=>x.remove());const main=cl.textContent.trim();
+  h+=`<a class="bab" href="#${el.id}" data-id="${el.id}">${main}</a>`+(sub?`<div class="babsub">${sub.textContent}</div>`:'')}
+ else h+=`<a href="#${el.id}" data-id="${el.id}">${el.querySelector('span').textContent}</a>`});
+$('#toc').innerHTML=h;
+const closeDrawer=()=>{$('#toc').classList.remove('drawer');$('#scrim').hidden=true};
+$$('#toc a[data-id]').forEach(a=>a.addEventListener('click',closeDrawer));
+$('#tocBtn').onclick=()=>{const o=$('#toc').classList.toggle('drawer');$('#scrim').hidden=!o};
+$('#scrim').onclick=()=>{closeDrawer();$('#ms').classList.remove('sheet')};
+// manuscript
+let cur=order[0];
+function show(f){if(!FOLIOS[f])return;cur=f;$('#msPic').src=src(f);$('#msF').textContent=f;$('#curF').textContent=f;
+ $$('.f.cur').forEach(b=>b.classList.remove('cur'));$$(`.f[data-f="${f}"]`).forEach(b=>b.classList.add('cur'));
+ const i=order.indexOf(f);if(order[i+1]){const p=new Image();p.src=src(order[i+1])}}
+show(cur);
+const narrow=()=>innerWidth<=1100;
+$$('#read .f[data-f]').forEach(b=>b.onclick=()=>{show(b.dataset.f);if(narrow()){$('#ms').classList.add('sheet');$('#scrim').hidden=false}});
+$('#prevF').onclick=()=>{const i=order.indexOf(cur);if(i>0)show(order[i-1])};
+$('#nextF').onclick=()=>{const i=order.indexOf(cur);if(i<order.length-1)show(order[i+1])};
+const openLb=()=>{$('#lbPic').src=src(cur);$('#lb').hidden=false};
+$('#msImg').onclick=openLb;$('#msImg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb()}};
+$('#lb').onclick=()=>{$('#lb').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').hidden=true;$('#pop').hidden=true;$$('.panel').forEach(p=>p.hidden=true);closeDrawer();$('#ms').classList.remove('sheet')}});
+$('#msBtn').onclick=()=>{const o=$('#ms').classList.toggle('sheet');$('#scrim').hidden=!o};
+$('#msClose').onclick=()=>{$('#ms').classList.remove('sheet');$('#scrim').hidden=true};
+// scroll sync
+const fol=$$('#read p .f[data-f]');let lastAct=null;let ticking=false;
+function onScroll(){ticking=false;const y=innerHeight*0.38;let f=null;
+ for(const b of fol){if(b.getBoundingClientRect().top<y)f=b.dataset.f;else break}
+ if(f&&f!==cur&&!$('#ms').classList.contains('sheet'))show(f);
+ let s=null;for(const x of $$('#read h2, #read .sec')){if(x.offsetParent&&x.getBoundingClientRect().top<y)s=x.id}
+ let act=null;$$('#toc a[data-id]').forEach(a=>{const on=a.dataset.id===s;a.classList.toggle('on',on);if(on)act=a});
+ if(act&&act!==lastAct){lastAct=act;const tc=$('#toc');const ar=act.getBoundingClientRect(),tr=tc.getBoundingClientRect();if(ar.top<tr.top+40||ar.bottom>tr.bottom-40)tc.scrollTop+=ar.top-tr.top-tr.height/3}
+ const r=$('#read').getBoundingClientRect();$('#prog').style.width=Math.min(100,Math.max(0,(innerHeight*0.5-r.top)/r.height*100))+'%'}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+// footnotes
+const pop=$('#pop');
+$$('.fn').forEach(b=>b.onclick=e=>{e.stopPropagation();pop.textContent=b.dataset.note;pop.hidden=false;const r=b.getBoundingClientRect();
+ const w=Math.min(320,innerWidth-32);pop.style.width=w+'px';let x=r.left+r.width/2-w/2;x=Math.max(16,Math.min(innerWidth-w-16,x));pop.style.left=x+'px';
+ const below=r.bottom+8;pop.style.top=(below+170>innerHeight?Math.max(70,r.top-8-pop.offsetHeight):below)+'px'});
+document.addEventListener('click',e=>{if(!e.target.closest('.pop'))pop.hidden=true;
+ if(!e.target.closest('.panel,#searchBtn,#setBtn'))$$('.panel').forEach(p=>p.hidden=true)});
+addEventListener('scroll',()=>{pop.hidden=true},{passive:true});
+// panels
+$('#searchBtn').onclick=()=>{$('#setP').hidden=true;$('#searchP').hidden=!$('#searchP').hidden;if(!$('#searchP').hidden)$('#q').focus()};
+$('#setBtn').onclick=()=>{$('#searchP').hidden=true;$('#setP').hidden=!$('#setP').hidden};
+const R=document.documentElement;
+function setFs(v){R.style.setProperty('--fs',v+'px');$('#fs').value=v;store.set('fs',v)}
+$('#fs').oninput=e=>setFs(e.target.value);
+function setFont(v){R.style.setProperty('--font',v);$$('#fontSeg button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));store.set('font',v)}
+$$('#fontSeg button').forEach(b=>b.onclick=()=>setFont(b.dataset.v));
+function setTh(v){R.dataset.theme=v;$$('#thSeg button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));store.set('th',v)}
+$$('#thSeg button').forEach(b=>b.onclick=()=>setTh(b.dataset.v));
+$('#secT').onchange=e=>secs.forEach(s=>s.hidden=!e.target.checked);
+if(store.get('fs'))setFs(store.get('fs'));if(store.get('font'))setFont(store.get('font'));if(store.get('th'))setTh(store.get('th'));
+// search: ignores tashkeel and hamza forms
+const strip=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+let hits=[],hi=-1;
+function clearMarks(){$$('#read mark').forEach(m=>m.replaceWith(...m.childNodes));$('#read').normalize()}
+function doSearch(){clearMarks();hits=[];hi=-1;const q=strip($('#q').value.trim());if(q.length<2){$('#qc').textContent='اكتب كلمتين أو أكثر من الحروف';return}
+ const w=document.createTreeWalker($('#read'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.f,.fn,.sec,.endnote,.waqf,.about,.notes,.wn')?2:1});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){const raw=n.nodeValue;const map=[];let s='';for(let i=0;i<raw.length;i++){const c=strip(raw[i]);if(c){s+=c;map.push(i)}}
+  const rs=[];let i=0;while((i=s.indexOf(q,i))>-1){rs.push([map[i],map[i+q.length-1]+1]);i+=q.length}
+  for(let k=rs.length-1;k>=0;k--){const r=document.createRange();r.setStart(n,rs[k][0]);r.setEnd(n,rs[k][1]);const m=document.createElement('mark');r.surroundContents(m)}}
+ hits=$$('#read mark');$('#qc').textContent=hits.length?`${hits.length} نتيجة`:'لا نتائج';if(hits.length)go(0)}
+function go(i){if(!hits.length)return;hits.forEach(x=>x.classList.remove('now'));hi=(i+hits.length)%hits.length;hits[hi].classList.add('now');
+ hits[hi].scrollIntoView({block:'center'});$('#qc').textContent=`${hi+1} من ${hits.length}`}
+let tm;$('#q').oninput=()=>{clearTimeout(tm);tm=setTimeout(doSearch,250)};
+$('#q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(hi+1)}};
+$('#qn').onclick=()=>go(hi+1);$('#qp').onclick=()=>go(hi-1);
+// deep link to a folio: #f12a
+function fromHash(){const m=location.hash.match(/^#f(\d+)([ab])$/);if(!m)return;const f=(+m[1])+(m[2]==='a'?'أ':'ب');const b=$(`#read p .f[data-f="${f}"]`);if(b){b.scrollIntoView();show(f)}}
+addEventListener('hashchange',fromHash);fromHash();
+</script>
