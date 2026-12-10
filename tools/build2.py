@@ -21,6 +21,7 @@ def render(seg):
     seg = re.sub(r'\[(?:في الحاشية|فوق السطر|فوقها): ([^\]]+)\]', lambda m: fn(f'في الأصل فوق السطر أو في الحاشية: «{m.group(1)}».'), seg)
     seg = re.sub(r'\[([^\]:]+): (في الحاشية|فوق السطر)\]', lambda m: fn(f'«{m.group(1)}» مكتوبة في الأصل {m.group(2)}.'), seg)
     seg = re.sub(r'\[في الأصل: ([^\]]+)\]', lambda m: fn(f'في الأصل: «{m.group(1)}»، والمثبت يقتضيه السياق.'), seg)
+    seg = re.sub(r'\[حاشية: ([^\]]+)\]', lambda m: fn(m.group(1)), seg)
     seg = re.sub(r'\[كذا\]', lambda m: fn('كذا في الأصل، والمراد سنة 1322هـ (1904م).'), seg)
     seg = re.sub(r'\[تعقيبة: ([^\]]+)\]', lambda m: fn(f'في آخر الصفحة تعقيبة: «{m.group(1)}».'), seg)
     seg = re.sub(r'\[([^\]]+)\]', r'<span class="add">[\1]</span>', seg)
