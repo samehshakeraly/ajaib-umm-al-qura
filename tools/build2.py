@@ -90,6 +90,13 @@ extra = '''.unc{border-bottom:2px dotted var(--gold)}
 .add{color:var(--gold)}
 .lac{color:var(--soft)}
 .read p.w{position:relative;padding-inline-start:40px}
+.shw{border-color:var(--gold)}
+.shw .lead{font-size:15px;color:var(--soft);margin:0 0 .4em}
+.shw h4{font-size:16px;color:var(--gold);margin:14px 0 4px}
+.shw li{margin:3px 0}
+.shw li.note{list-style:none;color:var(--soft);font-size:13.5px}
+.go{display:inline-block;min-width:24px;text-align:center;font:700 12px var(--ui);color:var(--gold);background:var(--chip);border-radius:12px;padding:0 7px;margin-inline-start:4px;text-decoration:none}
+.go:hover{background:var(--tint3)}
 .wn{position:absolute;inset-inline-start:0;top:.55em;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--gold);font:700 13px var(--ui);display:flex;align-items:center;justify-content:center;text-decoration:none;scroll-margin-top:110px}
 '''
 tpl = tpl.replace('</style>', extra + '</style>', 1)
@@ -104,7 +111,9 @@ about = f'''<details class="about"><summary>عن المخطوطة وطريقة �
     <li>العناوين الزرقاء الصغيرة مضافة من المحقق، وليست في الأصل.</li>
     <li>صور الصفحات من نسخة <a href="https://www.vhmml.org/readingRoom/view/696415">vHMML</a>، وحقوقها لـ HMML ومكتبة ماما حيدرة.</li>
    </ul></div></details>'''
-tpl = tpl.replace(about_old, about)
+import os
+shw = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shawahid.html'), encoding='utf-8').read()
+tpl = tpl.replace(about_old, about + '\n' + shw)
 tpl = tpl.replace('<title>رسالة لطيفة للمنشليلي</title>', '<title>عجائب أم القرى لمن أراده من الورى</title>\n<meta name="claude:search" content="قارئ إلكتروني لنص عربي محقق من مخطوط: رسالة قصيرة في عجائب مكة كتبها حاج من غرب أفريقيا سنة 1322هـ. النص مقسّم إلى عجائب مرقمة مع هوامش نصية، وصورة صفحة المخطوط بجانبه تتبدل مع القراءة. فيه بحث وفهرس ومظهر ليلي.">')
 tpl = tpl.replace('<b>رسالة لطيفة في سيرة نبينا محمد ﷺ</b><small>علي المنشليلي المالكي · نسخة جامعة برنستون، مجموعة جاريت 231H</small>',
                   '<b>عجائب أم القرى لمن أراده من الورى</b><small>الحاج محمد بن فودي صنب السوداني · مكتبة ماما حيدرة بتنبكت، 4478</small>')
