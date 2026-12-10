@@ -107,6 +107,7 @@ extra = '''.unc{border-bottom:2px dotted var(--gold)}
 .lac{color:var(--soft)}
 .read p.w{position:relative;padding-inline-start:40px}
 .shw{border-color:var(--gold)}
+.rmap{margin:10px 0 14px}.rmap img{width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}.rmap figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.8}
 .shw .lead{font-size:15px;color:var(--soft);margin:0 0 .4em}
 .shw h4{font-size:16px;color:var(--gold);margin:14px 0 4px}
 .shw li{margin:3px 0}
