@@ -7,6 +7,8 @@ text = open(src, encoding='utf-8').read()
 FOL = {'001r': ('1أ', 'f01a'), '001v': ('1ب', 'f01b'), '002r': ('2أ', 'f02a'), '002v': ('2ب', 'f02b'),
        '003r': ('3أ', 'f03a'), '003v': ('3ب', 'f03b'), '004r': ('4أ', 'f04a')}
 notes = []
+GLOSS = {'الوابور': 'الوابور: السفينة البخارية (الباخرة)، والكلمة من الإيطالية vapore أي البخار، وشاعت في مصر والحجاز. ويقصد المؤلف السفن التي حملت الحجاج في البحر إلى السويس ثم إلى جدة.'}
+glossed = set()
 
 def fn(t):
     notes.append(t)
@@ -29,6 +31,10 @@ def render(seg):
         first = False
         return r
     seg = re.sub('…', lac, seg)
+    for word, gloss in GLOSS.items():
+        if word not in glossed and word in seg:
+            glossed.add(word)
+            seg = seg.replace(word, word + fn(gloss), 1)
     seg = re.sub(r'⟦(\d)([أب])⟧', lambda m: f'<span class="f" data-f="{m.group(1)}{m.group(2)}">{m.group(1)}{m.group(2)}</span>', seg)
     return seg
 
@@ -93,7 +99,7 @@ about = f'''<details class="about"><summary>عن المخطوطة وطريقة �
    <ul>
     <li>الإملاء حديث، وعلامات الترقيم وتقسيم الفقرات وترقيم العجائب ({count}) من وضع المحقق.</li>
     <li>رقم الورقة في النص مثل <span class="f" style="cursor:default">2أ</span> يدل على بداية الورقة في الأصل، والضغط عليه يعرض صورتها.</li>
-    <li>ما بين [ ] زيادة يقتضيها السياق، وما تحته نقط زرقاء قراءة غير مستوثقة، و«…» موضع مطموس لم يُقرأ. والهوامش ({len(notes)}) نصية فقط.</li>
+    <li>ما بين [ ] زيادة يقتضيها السياق، وما تحته نقط زرقاء قراءة غير مستوثقة، و«…» موضع مطموس لم يُقرأ. والهوامش ({len(notes)}) نصية، ومعها شرح كلمة «الوابور».</li>
     <li>العناوين الزرقاء الصغيرة مضافة من المحقق، وليست في الأصل.</li>
     <li>صور الصفحات من نسخة <a href="https://www.vhmml.org/readingRoom/view/696415">vHMML</a>، وحقوقها لـ HMML ومكتبة ماما حيدرة.</li>
    </ul></div></details>'''
