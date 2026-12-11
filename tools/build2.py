@@ -132,7 +132,7 @@ about = f'''<details class="about"><summary>عن المخطوطة وطريقة �
 import os
 shw = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shawahid.html'), encoding='utf-8').read()
 tpl = tpl.replace(about_old, about + '\n' + shw)
-tpl = tpl.replace('<div class="wh" dir="ltr">@samehshakeraly</div></div>', '<div class="wh" dir="ltr">@samehshakeraly</div></div>\n  <p class="rev">نشرة أولى قيد المراجعة: في النص 11 قراءة غير مستوثقة مميَّزة بخط منقوط، ونرحّب بتصويب أهل الاختصاص بالخط السوداني.</p>', 1)
+tpl = tpl.replace('<div class="wh" dir="ltr">@samehshakeraly</div></div>', '<div class="wh" dir="ltr">@samehshakeraly</div></div>\n  <p class="rev">نشرة أولى قيد المراجعة: في النص 10 قراءات غير مستوثقة مميَّزة بخط منقوط، ونرحّب بتصويب أهل الاختصاص بالخط السوداني.</p>', 1)
 tpl = tpl.replace('<title>رسالة لطيفة للمنشليلي</title>', '<title>عجائب أم القرى لمن أراده من الورى</title>\n<meta name="claude:search" content="قارئ إلكتروني لنص عربي محقق من مخطوط: رسالة قصيرة في عجائب مكة كتبها حاج من غرب أفريقيا سنة 1322هـ. النص مقسّم إلى عجائب مرقمة مع هوامش نصية، وصورة صفحة المخطوط بجانبه تتبدل مع القراءة. فيه بحث وفهرس ومظهر ليلي.">')
 tpl = tpl.replace('<b>رسالة لطيفة في سيرة نبينا محمد ﷺ</b><small>علي المنشليلي المالكي · نسخة جامعة برنستون، مجموعة جاريت 231H</small>',
                   '<b>عجائب أم القرى لمن أراده من الورى</b><small>الحاج محمد بن فودي صنب السوداني · مكتبة ماما حيدرة بتنبكت، 4478</small>')
